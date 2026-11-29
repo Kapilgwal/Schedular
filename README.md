@@ -9,7 +9,6 @@ A fault-tolerant **ASP.NET Core (.NET 10)** background task scheduler and data s
 * **Framework:** ASP.NET Core (.NET 10)
 * **Data Access:** ADO.NET (`Microsoft.Data.SqlClient`) + SQL Server LocalDB
 * **Background Jobs:** Hangfire (SQL Server storage)
-* **Caching:** Redis (`Microsoft.Extensions.Caching.StackExchangeRedis`)
 * **Resilience:** `Microsoft.Extensions.Http.Resilience` (Polly retries, circuit breaker, timeouts)
 * **Logging:** Serilog (date-wise structured file logging)
 * **API Documentation:** Swashbuckle / Swagger (Development only)
@@ -39,8 +38,6 @@ Schedular/
 ├── Data/
 │   ├── IDbConnectionFactory.cs    # SQL connection factory abstraction
 │   └── DbConnectionFactory.cs
-├── Middleware/
-│   └── GlobalExceptionHandler.cs  # Centralized error handling
 ├── Models/
 │   ├── ApiResponse.cs             # Generic ApiResponse<T> & PagedResult<T>
 │   └── ExternalPostDto.cs         # Post DTO
