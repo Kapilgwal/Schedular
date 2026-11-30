@@ -13,7 +13,7 @@ public class ExternalPostRepo : IExternalPostRepo
         _connectionFactory = connectionFactory;
     }
 
-    public async Task<int> UpsertBatchAsync(IEnumerable<ExternalPostDto> posts, CancellationToken ct)
+    public async Task<int> UpsertBatchAsync(List<ExternalPostDto> posts, CancellationToken ct)
     {
         int count = 0;
         await using var connection = _connectionFactory.CreateConnection();
@@ -56,7 +56,7 @@ public class ExternalPostRepo : IExternalPostRepo
         }
     }
 
-    public async Task<PagedResult<ExternalPostDto>> GetAllAsync(int pageNumber, int pageSize, string sortOrder, string? search, CancellationToken ct = default)
+    public async Task<PagedResult<ExternalPostDto>> GetPagedResultAsync(int pageNumber, int pageSize, string sortOrder, string? search, CancellationToken ct = default)
     {
         var items = new List<ExternalPostDto>();
         int totalCount = 0;
@@ -111,27 +111,7 @@ public class ExternalPostRepo : IExternalPostRepo
         );
     }
 
-    public async Task<HashSet<int>> GetExistingIdsAsync(CancellationToken ct = default)
-    {
-        var ids = new HashSet<int>();
-        await using var connection = _connectionFactory.CreateConnection();
-        await connection.OpenAsync(ct);
-
-        await using var command = new SqlCommand("dbo.usp_GetExistingExternalPostIds", connection)
-        {
-            CommandType = CommandType.StoredProcedure
-        };
-
-        await using var reader = await command.ExecuteReaderAsync(ct);
-        while(await reader.ReadAsync())
-        {
-            ids.Add(reader.GetInt32(0));
-        }
-
-        return ids;
-    }
-
-    public async Task<int> GetMaxInternalIdAsync(CancellationToken ct = default)
+    public async Task<int> GetMaxExternalIdAsync(CancellationToken ct = default)
     {
         await using var connection = _connectionFactory.CreateConnection();
         await connection.OpenAsync(ct);
