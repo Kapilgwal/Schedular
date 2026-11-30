@@ -22,7 +22,7 @@ public class SyncServices : ISyncService
         var cacheKey = _config["SyncSettings:CacheKey"]!;
         var expirationMinutes = _config.GetValue<int>("SyncSettings:CacheExpirationMinutes", 30);
 
-        var posts = await _repo.GetAllAsync(pageNumber,pageSize,sortOrder,search,ct);
+        var posts = await _repo.GetPagedResultAsync(pageNumber,pageSize,sortOrder,search,ct);
 
         return new ApiResponse<PagedResult<ExternalPostDto>>(
             Success: true,

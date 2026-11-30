@@ -1,10 +1,9 @@
 ﻿using Schedular.Models;
+using Schedular.Repositories;
 
 namespace Schedular.Repo;
-public interface IExternalPostRepo
+public interface IExternalPostRepo : ISyncableRepo<ExternalPostDto>
 {
-    Task<int> UpsertBatchAsync(IEnumerable<ExternalPostDto> posts, CancellationToken ct = default);
-    Task<HashSet<int>> GetExistingIdsAsync(CancellationToken ct = default);
-    Task<int> GetMaxInternalIdAsync(CancellationToken ct = default);
-    Task<PagedResult<ExternalPostDto>> GetAllAsync(int pageNumber, int pageSize, string sortOrder, string? search, CancellationToken ct = default);
+    Task<PagedResult<ExternalPostDto>> GetPagedResultAsync(int pageNumber, int pageSize, string sortOrder, string? search, CancellationToken ct = default);
+    //Task<List<ExternalPostDto>> GetAllAsync(CancellationToken ct = default);
 }

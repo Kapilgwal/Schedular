@@ -1,6 +1,7 @@
 using Hangfire;
 using Schedular.Data;
 using Schedular.Repo;
+using Schedular.Repositories;
 using Schedular.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -54,8 +55,14 @@ builder.Services.AddSwaggerGen();
 
 // Application Services
 builder.Services.AddSingleton<IDbConnectionFactory, DbConnectionFactory>();
+
+
 builder.Services.AddScoped<IExternalPostRepo, ExternalPostRepo>();
-builder.Services.AddScoped<ISyncService, SyncServices>();
+builder.Services.AddScoped<IExternalUserRepo, ExternalUserRepo>();
+
+builder.Services.AddScoped<ITableSyncTask, UsersSyncTask>();
+builder.Services.AddScoped<ITableSyncTask, PostsSyncTask>();
+
 builder.Services.AddScoped<IInternalSyncWorker, InternalSyncWorker>();
 
 // CORS
